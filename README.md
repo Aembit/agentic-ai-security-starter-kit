@@ -47,7 +47,7 @@ The components are numbered by implementation complexity, not effectiveness. Sim
 
 | Component | Description | Threats | Next Steps |
 |-----------|-------------|---------|------------|
-| [Input Validation](./01-input-validation/) | Prevent prompt injection with architectural controls or ML-based detection. | Prompt Injection | Integrate Lakera Guard or Prompt Guard |
+| [Input Validation](./01-input-validation/) | Prevent prompt injection with architectural controls or ML-based detection. | Prompt Injection | Integrate Lakera Guard, Prompt Guard, or [Armorer Guard](https://github.com/ArmorerLabs/Armorer-Guard) |
 | [Hooks](./02-hooks/) | Intercept tool calls before/after execution. Block, warn, or log. | Tool Misuse, Command Injection | Custom tiers, SIEM integration |
 | [Policy Engine](./03-policy-engine/) | Declarative OPA/Rego policies for role-based access control. | Privilege Escalation, Unauthorized Access | Multi-tenant policies, dynamic roles |
 | [Sandbox](./04-sandbox/) | Run untrusted code in isolation (Docker, Firejail, Bubblewrap). | Code Execution, Data Exfiltration | gVisor/Firecracker, network policies |
