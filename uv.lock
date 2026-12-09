@@ -28,8 +28,8 @@ mcp = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastmcp", marker = "extra == 'mcp'", specifier = ">=2.14.3,<=4.2.7" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0,<=9.2.0" },
+    { name = "fastmcp", marker = "extra == 'mcp'", specifier = ">=2.14.3" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0" },
 ]
 provides-extras = ["dev", "mcp"]
 

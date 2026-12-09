@@ -141,7 +141,8 @@ def create_server() -> Optional[Any]:
     return mcp
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Run the server, or say how to set it up when it cannot start."""
     server = create_server()
     if server:
         if MOCK_MODE:
@@ -160,3 +161,7 @@ if __name__ == "__main__":
         print("\nOr run in mock mode without Aembit:")
         print("   export MOCK_MODE=true")
         print("   uv run python mcp_server_example.py")
+
+
+if __name__ == "__main__":
+    main()
