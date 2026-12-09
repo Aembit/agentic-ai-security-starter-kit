@@ -41,6 +41,10 @@ The components are numbered by implementation complexity, not effectiveness. Sim
 
 **Defense in depth**: Combine multiple controls. Hooks catch obvious dangerous patterns. Policy catches role violations. Sandboxes limit blast radius. Audit logs enable forensics. No single layer is sufficient.
 
+### Install dependencies
+
+Install with `uv sync --locked --all-extras`, which installs exactly the versions `uv.lock` records. Every one was published before December 5, 2026, when HashiCorp's release signing keys were stolen. With pip 26.2 or later, `pip install --uploaded-prior-to 2026-12-05T00:00:00Z -e ".[dev,mcp]"` applies the same cutoff but picks its own versions.
+
 ---
 
 ## Components

@@ -11,9 +11,10 @@ RUN groupadd -r sandbox && useradd -r -g sandbox -d /home/sandbox -s /bin/bash s
 # External network access is blocked at the Docker network level (internal: true).
 # However, sandboxed code CAN make HTTP calls to other containers in the network.
 # Remove 'requests' entirely if HTTP capability is unacceptable for your use case.
-RUN pip install --no-cache-dir \
-    requests==2.32.5 \
-    && rm -rf /root/.cache
+# requirements.txt pins requests and each package it needs, with hashes.
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt \
+    && rm -rf /root/.cache /tmp/requirements.txt
 
 # Set working directory
 WORKDIR /home/sandbox
