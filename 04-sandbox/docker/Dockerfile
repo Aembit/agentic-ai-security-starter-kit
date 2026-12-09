@@ -1,5 +1,7 @@
 # Minimal Python sandbox for agent code execution
-FROM python:3.11-slim-bookworm
+# Pinned by digest so a rebuild starts from the same base. To move it, read the tag's
+# current digest: docker buildx imagetools inspect python:3.11-slim-bookworm
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
 
 # Create non-root user
 RUN groupadd -r sandbox && useradd -r -g sandbox -d /home/sandbox -s /bin/bash sandbox

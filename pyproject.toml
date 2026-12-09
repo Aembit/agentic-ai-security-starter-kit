@@ -18,6 +18,11 @@ mcp = [
     "fastmcp>=2.14.3",
 ]
 
+[tool.uv]
+# Resolve only releases published before HashiCorp's release signing keys were stolen on
+# December 5, 2026. Remove this once Aembit lifts its dependency freeze, then run uv lock.
+exclude-newer = "2026-12-05T00:00:00Z"
+
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
