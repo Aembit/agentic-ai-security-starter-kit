@@ -30,7 +30,7 @@ Deployment controls limit agent proliferation. Short-lived credentials mean ther
 ## Requirements
 
 - Python 3.11+
-- `fastmcp` (`pip install fastmcp`)
+- `fastmcp` (`uv sync --locked --extra mcp`, which installs the version `uv.lock` records)
 
 ---
 
@@ -42,8 +42,8 @@ python deployment_policy.py
 
 # Run MCP server in mock mode (no Aembit tenant required)
 export MOCK_MODE=true
-pip install fastmcp
-python mcp_server_example.py
+uv sync --locked --extra mcp
+uv run python mcp_server_example.py
 ```
 
 ---
