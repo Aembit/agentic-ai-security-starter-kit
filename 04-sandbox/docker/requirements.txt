@@ -1,6 +1,6 @@
 # The sandbox image's Python packages, every one pinned with its hashes and resolved from
-# releases before December 5, 2026. Regenerate with:
-#   echo requests==2.32.5 | uv pip compile - --exclude-newer 2026-12-05T00:00:00Z --python-version 3.11 --generate-hashes
+# releases before December 5, 2026. Regenerate the pins below, keeping these comment lines, with:
+#   echo requests==2.32.5 | uv pip compile - --exclude-newer 2026-12-05T00:00:00Z --python-version 3.11 --generate-hashes --no-header
 certifi==2026.11.20 \
     --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f \
     --hash=sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e
