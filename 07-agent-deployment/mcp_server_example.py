@@ -12,12 +12,12 @@ Setup:
 1. Create Aembit tenant at https://aembit.io (free tier)
 2. Configure MCP Auth Server: https://docs.aembit.io/ai-guide/mcp/authorization-server/
 3. Set environment variables (AEMBIT_TENANT_ID, AEMBIT_REGION)
-4. pip install fastmcp
-5. python mcp_server_example.py
+4. uv sync --locked --extra mcp
+5. uv run python mcp_server_example.py
 
 Mock mode (for demos without Aembit):
     export MOCK_MODE=true
-    python mcp_server_example.py
+    uv run python mcp_server_example.py
 """
 
 import os
@@ -30,6 +30,13 @@ SAFE_MESSAGE_PATTERN = re.compile(r'^[a-zA-Z0-9\s\.\,\!\?\-]{1,200}$')
 # Mock mode for demos without Aembit tenant setup
 MOCK_MODE = os.environ.get("MOCK_MODE", "").lower() in ("true", "1", "yes")
 
+# Bind to localhost by default for security (use 0.0.0.0 only if network access needed).
+# FastMCP takes these when the server runs, not when it is created.
+HOST = os.environ.get("MCP_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MCP_PORT", "8000"))
+
+INSTALL_HINT = "Run: uv sync --locked --extra mcp"
+
 # Check if fastmcp is available
 try:
     from fastmcp import FastMCP
@@ -40,7 +47,7 @@ try:
 except ImportError:
     FASTMCP_AVAILABLE = False
     if not MOCK_MODE:
-        print("FastMCP not installed. Run: pip install fastmcp")
+        print(f"FastMCP not installed. {INSTALL_HINT}")
 
 
 def create_mock_server() -> Optional[Any]:
@@ -50,20 +57,11 @@ def create_mock_server() -> Optional[Any]:
     without requiring real Aembit infrastructure.
     """
     if not FASTMCP_AVAILABLE:
-        print("Mock mode requires fastmcp. Run: pip install fastmcp")
+        print(f"Mock mode requires fastmcp. {INSTALL_HINT}")
         return None
 
-    cfg = {
-        "host": os.environ.get("MCP_HOST", "127.0.0.1"),
-        "port": int(os.environ.get("MCP_PORT", "8000")),
-    }
-
     # Create server without auth for mock mode
-    mcp = FastMCP(
-        "Secure MCP Server Demo (MOCK MODE)",
-        host=cfg["host"],
-        port=cfg["port"],
-    )
+    mcp = FastMCP("Secure MCP Server Demo (MOCK MODE)")
 
     @mcp.tool()
     def get_status() -> str:
@@ -106,9 +104,6 @@ def create_server() -> Optional[Any]:
     SERVER_URL = os.environ.get("MCP_SERVER_URL", "http://localhost:8000")
 
     cfg = {
-        # Bind to localhost by default for security (use 0.0.0.0 only if network access needed)
-        "host": os.environ.get("MCP_HOST", "127.0.0.1"),
-        "port": int(os.environ.get("MCP_PORT", "8000")),
         "mcp_server_url": SERVER_URL,
         "auth_server": f"https://{TENANT_ID}.mcp.{REGION}.aembit.io",
         "issuer": f"https://{TENANT_ID}.id.{REGION}.aembit.io",
@@ -129,12 +124,7 @@ def create_server() -> Optional[Any]:
         base_url=cfg["mcp_server_url"],
     )
 
-    mcp = FastMCP(
-        "Secure MCP Server Demo",
-        host=cfg["host"],
-        port=cfg["port"],
-        auth=auth,
-    )
+    mcp = FastMCP("Secure MCP Server Demo", auth=auth)
 
     @mcp.tool()
     def get_status() -> str:
@@ -161,12 +151,12 @@ if __name__ == "__main__":
         else:
             print("Starting MCP server with Aembit OAuth 2.1 auth...")
             print("Configure your Aembit tenant at https://docs.aembit.io/ai-guide/")
-        server.run(transport="streamable-http")
+        server.run(transport="streamable-http", host=HOST, port=PORT)
     else:
         print("\nTo run this example:")
-        print("1. pip install fastmcp")
+        print("1. uv sync --locked --extra mcp")
         print("2. Set AEMBIT_TENANT_ID and AEMBIT_REGION environment variables")
         print("3. Configure Aembit tenant: https://docs.aembit.io/ai-guide/mcp/authorization-server/")
         print("\nOr run in mock mode without Aembit:")
         print("   export MOCK_MODE=true")
-        print("   python mcp_server_example.py")
+        print("   uv run python mcp_server_example.py")

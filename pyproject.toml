@@ -11,11 +11,12 @@ authors = [
 keywords = ["security", "ai", "agents", "mcp", "prompt-injection"]
 
 [project.optional-dependencies]
+# Capped at the versions uv.lock records, so a plain pip install stays before the cutoff below.
 dev = [
-    "pytest>=7.0",
+    "pytest>=7.0,<=9.2.0",
 ]
 mcp = [
-    "fastmcp>=2.14.3",
+    "fastmcp>=2.14.3,<=4.2.7",
 ]
 
 [tool.uv]
